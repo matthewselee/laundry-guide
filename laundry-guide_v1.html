@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Laundry Guide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #f8f7f4;
+      font-family: Georgia, serif;
+      min-height: 100vh;
+    }
+
+    .outer {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #1c1917;
+      padding: 20px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-emoji { font-size: 22px; margin-bottom: 4px; }
+    .header-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #f5f0e8;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: #a8a29e;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: Helvetica, sans-serif;
+      margin-top: 2px;
+    }
+
+    /* ── Cards ── */
+    .steps { padding: 12px 12px 24px; }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+
+    .card-header {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      flex-shrink: 0;
+      font-family: Helvetica, sans-serif;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1c1917;
+    }
+    .card-sub {
+      font-size: 11px;
+      font-family: Helvetica, sans-serif;
+      font-weight: 600;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card-body {
+      padding: 12px 14px;
+      font-family: Helvetica, sans-serif;
+    }
+
+    /* ── Step 1 rows ── */
+    .inst-row {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .inst-row:last-child { border-bottom: none; }
+    .inst-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .inst-bold { font-weight: 700; font-size: 13px; color: #1c1917; margin-bottom: 2px; }
+    .inst-detail { font-size: 12.5px; color: #57534e; line-height: 1.5; }
+
+    /* ── Step 2 piles ── */
+    .pile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .pile {
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .pile-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .pile-item { font-size: 12px; color: #78716c; line-height: 1.8; }
+
+    /* ── Step 3 table ── */
+    .settings-table {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #CFFAFE;
+      margin-bottom: 10px;
+    }
+    .tbl-grid { display: grid; grid-template-columns: 1fr 1fr 0.7fr; }
+    .tbl-hdr {
+      background: #0E7490;
+      color: #fff;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .tbl-cell {
+      padding: 9px 10px;
+      font-size: 12px;
+      color: #1c1917;
+      line-height: 1.4;
+      border-top: 1px solid #CFFAFE;
+    }
+    .tbl-even { background: #fff; }
+    .tbl-odd  { background: #CFFAFE; }
+
+    /* ── Step 4 dryer rows ── */
+    .dryer-row {
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .dryer-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .dryer-label { font-weight: 700; font-size: 13px; }
+    .dryer-value { font-size: 13px; font-weight: 700; margin-left: auto; }
+    .dryer-detail { font-size: 12px; color: #78716c; line-height: 1.5; padding-left: 26px; }
+
+    /* ── Shared note boxes ── */
+    .note {
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: #1c1917;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 4px;
+    }
+    .footer-title {
+      font-size: 11px;
+      color: #a8a29e;
+      font-family: Helvetica, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .footer-tip { color: #d6d3d1; font-family: Helvetica, sans-serif; font-size: 12.5px; line-height: 1.8; }
+  </style>
+</head>
+<body>
+<div class="outer">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-emoji">🧺</div>
+    <div class="header-title">Our Laundry Guide</div>
+    <div class="header-sub">Follow these steps every time</div>
+  </div>
+
+  <div class="steps">
+
+    <!-- ── Step 01: Detergent ── -->
+    <div class="card" style="border: 1.5px solid #DBEAFE;">
+      <div class="card-header" style="background: #DBEAFE;">
+        <div class="badge" style="background: #1D4ED8;">01</div>
+        <div>
+          <div class="card-title">🧴 Add Detergent First</div>
+          <div class="card-sub" style="color: #1D4ED8;">Every load — before clothes go in</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="inst-row">
+          <div class="inst-num" style="background: #1D4ED8;">①</div>
+          <div>
+            <div class="inst-bold">Into the drum first:</div>
+            <div class="inst-detail">Laundry soap + Downy scent beads + OxiClean — on the bottom of the drum</div>
+          </div>
+        </div>
+        <div class="inst-row">
+          <div class="inst-num" style="background: #1D4ED8;">②</div>
+          <div>
+            <div class="inst-bold">Load clothes on top:</div>
+            <div class="inst-detail">Place clothes over the detergent in the drum</div>
+          </div>
+        </div>
+        <div class="inst-row">
+          <div class="inst-num" style="background: #1D4ED8;">③</div>
+          <div>
+            <div class="inst-bold">Fabric softener ball:</div>
+            <div class="inst-detail">Set on top of clothes — HOT loads only. Skip entirely for cold loads.</div>
+          </div>
+        </div>
+        <div class="note" style="background: #DBEAFE; color: #1D4ED8;">
+          💡 More soap ≠ cleaner clothes. Use the measuring line on the cap.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Step 02: Sorting ── -->
+    <div class="card" style="border: 1.5px solid #EDE9FE;">
+      <div class="card-header" style="background: #EDE9FE;">
+        <div class="badge" style="background: #6D28D9;">02</div>
+        <div>
+          <div class="card-title">👕 Sort Your Laundry</div>
+          <div class="card-sub" style="color: #6D28D9;">When in doubt → Colors pile</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="pile-grid">
+          <div class="pile" style="background: #f5f5f5; border: 1px solid #d1d5db;">
+            <div class="pile-title" style="color: #1c1917;">⬜ WHITES</div>
+            <div class="pile-item">· True whites only</div>
+            <div class="pile-item">· White towels</div>
+            <div class="pile-item">· White shirts</div>
+            <div class="pile-item">· White socks</div>
+            <div class="pile-item">· White underwear</div>
+          </div>
+          <div class="pile" style="background: #EDE9FE; border: 1px solid #6D28D9;">
+            <div class="pile-title" style="color: #6D28D9;">🎨 COLORS</div>
+            <div class="pile-item">· Everything else</div>
+            <div class="pile-item">· Lights + darks</div>
+            <div class="pile-item">· Colors + patterns</div>
+            <div class="pile-item">· Activewear</div>
+            <div class="pile-item">· Women's underwear</div>
+          </div>
+        </div>
+        <div class="note" style="background: #EDE9FE; color: #6D28D9;">
+          💡 Colors + darks can wash together. Never mix with Whites.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Step 03: Washer Settings ── -->
+    <div class="card" style="border: 1.5px solid #CFFAFE;">
+      <div class="card-header" style="background: #CFFAFE;">
+        <div class="badge" style="background: #0E7490;">03</div>
+        <div>
+          <div class="card-title">⚙️ Washer Settings</div>
+          <div class="card-sub" style="color: #0E7490;">Always select Deep Water under Options</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="settings-table">
+          <div class="tbl-grid">
+            <div class="tbl-hdr">Load</div>
+            <div class="tbl-hdr">Dial</div>
+            <div class="tbl-hdr">Temp</div>
+            <div class="tbl-cell tbl-even">Whites — towels</div>
+            <div class="tbl-cell tbl-even">Bulky Items</div>
+            <div class="tbl-cell tbl-even">🔥 Hot</div>
+            <div class="tbl-cell tbl-odd">Whites — all else</div>
+            <div class="tbl-cell tbl-odd">Whites</div>
+            <div class="tbl-cell tbl-odd">🔥 Hot</div>
+            <div class="tbl-cell tbl-even">Colors</div>
+            <div class="tbl-cell tbl-even">Colors</div>
+            <div class="tbl-cell tbl-even">❄️ Cold</div>
+          </div>
+        </div>
+        <div class="note" style="background: #CFFAFE; color: #0E7490; font-weight: 600;">
+          ⚙️ Press <strong>Options</strong> → select <strong>Deep Water</strong> every load
+        </div>
+        <div class="note" style="background: #fef3c7; color: #92400e;">
+          💡 Fabric softener ball sits on top of clothes — hot loads only. Never pour directly in drum.
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Step 04: Dryer ── -->
+    <div class="card" style="border: 1.5px solid #FEE2E2;">
+      <div class="card-header" style="background: #FEE2E2;">
+        <div class="badge" style="background: #B91C1C;">04</div>
+        <div>
+          <div class="card-title">🌀 Dryer</div>
+          <div class="card-sub" style="color: #B91C1C;">Cold loads do NOT go in the dryer</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="dryer-row" style="background: #fff; border: 1px solid #FEE2E2;">
+          <div class="dryer-top">
+            <span style="font-size: 18px;">🔥</span>
+            <span class="dryer-label" style="color: #1c1917;">Hot load</span>
+            <span class="dryer-value" style="color: #B91C1C;">High Heat — 70 min</span>
+          </div>
+          <div class="dryer-detail">Set the dial to High Heat and run a full 70-minute cycle.</div>
+        </div>
+        <div class="dryer-row" style="background: #FEE2E2; border: 1px solid #FEE2E2;">
+          <div class="dryer-top">
+            <span style="font-size: 18px;">❌</span>
+            <span class="dryer-label" style="color: #B91C1C;">Cold load — DO NOT put in dryer</span>
+          </div>
+          <div class="dryer-detail">Hang dry only. Heat will damage cold-wash items.</div>
+        </div>
+        <div class="note" style="background: #fef3c7; color: #92400e;">
+          ⚠️ Always clean the lint trap before starting the dryer
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Footer ── -->
+    <div class="footer">
+      <div class="footer-title">📌 Quick Reminders</div>
+      <div class="footer-tip">· Detergent always in the drum first</div>
+      <div class="footer-tip">· Deep Water on every single load</div>
+      <div class="footer-tip">· Fabric softener ball = hot loads only</div>
+      <div class="footer-tip">· Cold load? Hang dry — never the dryer</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
